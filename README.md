@@ -1,144 +1,113 @@
 # T-Cell Functional State Analysis in Chronic Lymphocytic Leukemia (CLL)
 
-### Exploring T-cell heterogeneity through single-cell RNA sequencing and TCellSI
+### Single-cell transcriptomic analysis of T-cell functional heterogeneity and Ibrutinib response using TCellSI
 
 ## Overview
 
-The immune system plays a critical role in Chronic Lymphocytic Leukemia (CLL), but T cells within the same population do not necessarily exhibit identical functional characteristics. They may differ in cytotoxic activity, exhaustion, senescence, quiescence and other immune-related programmes.
+T cells exhibit diverse functional states that contribute to immune regulation, tumour surveillance, and treatment response. Understanding this functional heterogeneity is important for studying the immune landscape of Chronic Lymphocytic Leukemia (CLL), particularly in the context of targeted therapies such as Ibrutinib.
 
-This project investigates T-cell functional heterogeneity using single-cell RNA sequencing (scRNA-seq) data and the TCellSI framework.
+This project investigates T-cell functional states in CLL using single-cell RNA sequencing (scRNA-seq) data from the publicly available **GSE111014** dataset. The analysis applies **TCellSI**, a computational framework for assessing T-cell functional states through T-cell State Scores (TCSS).
 
-The analysis focuses on CD4+ and CD8+ T cells from CLL patients, characterising their functional states and examining how their distribution varies before and after Ibrutinib treatment and across different clinical response groups.
+The workflow combines transcriptomic preprocessing, dimensionality reduction, functional-state scoring, marker-gene expression analysis, and comparisons across treatment conditions and clinical response groups.
 
-The central objective is to move beyond identifying which immune cells are present and investigate the functional states they exhibit.
+The objective is to characterise T-cell functional heterogeneity and explore how the distribution of inferred functional states varies before and after Ibrutinib treatment.
 
 ## Research Objectives
 
-- Characterise functional heterogeneity in CD4+ and CD8+ T cells in CLL.
-- Apply TCellSI to identify and score functional states at the single-cell level.
-- Examine the distribution of eight distinct T-cell functional states.
-- Compare T-cell functional-state composition before and after Ibrutinib treatment.
-- Investigate differences across Complete Response (CR), Partial Response (PR) and Progressive Disease (PD) groups.
-- Explore marker-gene expression patterns associated with selected functional states.
+- Characterise the functional heterogeneity of T cells in CLL using single-cell transcriptomic data.
+- Identify and quantify eight T-cell functional states using TCellSI.
+- Examine the distribution of functional states across CD4+ and CD8+ T-cell populations.
+- Compare inferred functional-state compositions before and after Ibrutinib treatment.
+- Explore differences in functional-state distributions across Complete Response (CR), Partial Response (PR), and Progressive Disease (PD) groups.
+- Examine marker-gene expression patterns associated with the inferred functional states.
+- Explore how TCellSI-based state assignments compare with alternative T-cell annotation frameworks.
 
 ## Dataset
 
-- **Source:** NCBI Gene Expression Omnibus (GEO)
-- **Accession:** [GSE111014](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111014)
+**Dataset:** GSE111014  
+**Repository:** NCBI Gene Expression Omnibus (GEO)  
+**Study:** Single-cell immune profiling of Ibrutinib response in CLL
 
-The dataset contains single-cell transcriptomic profiles from CLL patients before and after Ibrutinib treatment, along with clinical response information.
+The analysis included:
 
-The analysis focused on the annotated CD4+ and CD8+ T-cell populations.
-
-| Dataset characteristic | Value |
+| Dataset characteristic | Details |
 |---|---:|
-| T cells analysed | 6,588 |
+| Total T cells | 6,588 |
 | Genes | 19,105 |
 | CD8+ T cells | 5,006 (76.0%) |
 | CD4+ T cells | 1,582 (24.0%) |
+| Treatment conditions | Pre-treatment and post-treatment |
+| Clinical response groups | CR, PR, and PD |
 
-## Methodology and Analysis Workflow
+The dataset was selected to investigate changes in the T-cell immune landscape associated with Ibrutinib treatment.
 
-The project combines single-cell data processing, functional-state scoring, visualisation and comparative analysis.
+## Methodology
 
-### 1. Single-cell Data Preprocessing
+The analysis followed a computational workflow consisting of the following stages:
 
-Quality assessment, filtering of low-quality cells, normalisation, highly variable gene identification, dimensionality reduction, clustering and UMAP visualisation using Seurat.
+### 1. Data acquisition and preprocessing
 
-### 2. T-cell Population Extraction
+- Retrieved the publicly available GSE111014 dataset.
+- Processed gene-expression data for downstream single-cell analysis.
+- Converted raw counts to TPM using gene-length information.
+- Applied log2(TPM + 1) transformation.
+- Performed quality control and filtering to prepare the expression matrix for analysis.
 
-Selection of annotated CD4+ and CD8+ T-cell populations for downstream functional analysis.
+### 2. Single-cell analysis using Seurat
 
-### 3. Expression Matrix Preparation
+The preprocessed expression matrix was analysed using the Seurat framework.
 
-Conversion of the expression matrix to Transcripts Per Million (TPM) using gene-length information, followed by log2(TPM + 1) transformation.
+Major steps included:
 
-### 4. Functional-State Prediction Using TCellSI
+- Data normalisation and identification of highly variable genes.
+- Principal Component Analysis (PCA).
+- Graph-based clustering.
+- Uniform Manifold Approximation and Projection (UMAP) for dimensionality reduction and visualisation.
 
-Application of TCellSI to calculate T-cell functional-state scores (TCSS). Each cell was assigned its dominant functional state based on its highest-scoring state.
+### 3. T-cell functional-state scoring using TCellSI
 
-### 5. Visualisation and Comparative Analysis
+TCellSI was applied to assess the functional characteristics of individual T cells.
 
-UMAP-based visualisation and comparison of functional-state distributions across the combined T-cell population, CD4+ and CD8+ T-cell subsets, treatment timepoints, individual patients and clinical response groups.
+The framework calculates T-cell State Scores (TCSS) across eight functional states. Each cell was assigned the state corresponding to its highest-scoring functional programme.
 
-### 6. Marker-Gene Analysis
+The eight functional states analysed were:
 
-Exploration of a curated panel of 21 marker genes to investigate expression patterns associated with the predicted functional states.
-
-## T-cell Functional States
-
-TCellSI was used to characterise eight functional states:
-
-| Functional state | Biological interpretation |
+| Functional state | Description |
 |---|---|
-| Quiescence | Reduced cellular activity |
-| Regulating | Immunoregulatory characteristics |
+| Quiescence | Relatively inactive or resting T-cell programme |
+| Regulating | Immunoregulatory functional programme |
 | Proliferation | Cell-cycle and proliferation-associated activity |
-| Helper | Helper-associated immune functions |
-| Cytotoxicity | Cytotoxic effector activity |
-| Progenitor Exhaustion | Progenitor-like exhaustion characteristics |
-| Terminal Exhaustion | More differentiated exhaustion characteristics |
-| Senescence | Senescence-associated characteristics |
+| Helper | Helper-associated T-cell functional programme |
+| Cytotoxicity | Cytotoxic effector-associated activity |
+| Progenitor Exhaustion | Progenitor-like exhaustion-associated programme |
+| Terminal Exhaustion | More differentiated exhaustion-associated programme |
+| Senescence | Senescence-associated functional programme |
+
+### 4. Marker-gene expression analysis
+
+A curated panel of 21 marker genes was used to examine expression patterns associated with the inferred functional states.
+
+Dot-plot visualisation was used to explore marker-gene expression across the analysed T-cell populations.
+
+### 5. Comparative and treatment-response analysis
+
+Functional-state distributions were examined across multiple levels:
+
+- Overall T-cell functional-state composition.
+- CD4+ and CD8+ T-cell populations.
+- Pre-treatment and post-treatment samples.
+- Clinical response groups: CR, PR, and PD.
+- Comparative functional-state assignments across TCellSI, StarCAT, and ProjecTILs.
+
+These analyses were used to explore differences in functional-state composition and treatment-associated patterns.
 
 ## Results and Visualisations
 
-The analysis generated multiple visualisations to examine functional-state distribution, cellular heterogeneity, marker-gene expression and differences across treatment and clinical response groups.
+### 1. Overall functional-state distribution
 
-### 1. Combined Functional-State UMAPs
+The overall analysis identified Cytotoxicity and Senescence as the most frequently assigned functional states among the 6,588 T cells.
 
-UMAP projections were used to visualise the distribution of T-cell functional states across the combined CD4+ and CD8+ T-cell population.
-
-![Combined functional-state UMAP](figures/umap/combined_functional_states_umap.png)
-
-### 2. Cell-Type-Specific UMAPs
-
-Functional-state visualisations were also examined separately for CD4+ and CD8+ T-cell populations.
-
-**CD4+ T cells**
-
-![CD4 functional-state UMAP](figures/umap/cd4_functional_states_umap.png)
-
-**CD8+ T cells**
-
-![CD8 functional-state UMAP](figures/umap/cd8_functional_states_umap.png)
-
-### 3. Benchmarked Alluvial Analysis
-
-An alluvial visualisation was included to present the comparative analysis of T-cell functional-state distributions.
-
-![Benchmarked alluvial plot](figures/alluvial_plots/benchmarked_alluvial_plot.png)
-
-### 4. Marker-Gene Expression Analysis
-
-A curated 21-gene marker panel was examined to explore expression patterns associated with the predicted functional states.
-
-![Functional-state marker gene dot plot](figures/dot_plots/functional_state_marker_gene_dotplot.png)
-
-### 5. Bar-Plot-Based Comparative Analysis
-
-Bar plots were used to examine overall functional-state composition and differences across treatment timepoints and clinical response groups.
-
-**Overall functional-state distribution**
-
-![Overall functional-state distribution](figures/bar_plots/overall_functional_state_distribution.png)
-
-**Pre- and post-Ibrutinib comparison**
-
-![Pre and post treatment comparison](figures/bar_plots/pre_post_ibrutinib_comparison.png)
-
-**Clinical response group comparison**
-
-![Clinical response comparison](figures/bar_plots/clinical_response_comparison.png)
-
-## Key Findings
-
-The analysis revealed considerable functional heterogeneity within the CLL-associated T-cell population.
-
-### Overall Functional-State Distribution
-
-Across 6,588 analysed T cells, the distribution of functional states was:
-
-| Functional state | Cell count | Proportion |
+| Functional state | Cells | Percentage |
 |---|---:|---:|
 | Cytotoxicity | 3,841 | 58.34% |
 | Senescence | 1,537 | 23.34% |
@@ -149,11 +118,33 @@ Across 6,588 analysed T cells, the distribution of functional states was:
 | Regulating | 3 | 0.05% |
 | Helper | 2 | 0.03% |
 
-Cytotoxicity was the dominant functional state, followed by Senescence. Together, these two states accounted for the majority of the analysed T-cell population.
+![Overall functional-state distribution](figures/bar_plots/overall_functional_state_distribution.png)
 
-### Pre- and Post-Ibrutinib Comparison
+### 2. UMAP visualisation of functional states
 
-The distribution of functional states differed between the two treatment timepoints.
+UMAP was used to visualise the distribution of inferred functional states across the single-cell transcriptomic landscape.
+
+**Combined functional-state UMAP**
+
+![Combined functional states UMAP](figures/umap/combined_functional_states_umap.png)
+
+**CD4+ and CD8+ cell-type distribution**
+
+![CD4 and CD8 cell-type UMAP](figures/umap/cd4_cd8_cell_type_umap.png)
+
+**Individual functional-state visualisations**
+
+![Per-state functional states UMAP](figures/umap/per_state_functional_states_umap.png)
+
+### 3. Marker-gene expression analysis
+
+The marker-gene dot plot illustrates the expression patterns of the curated 21-gene panel across the analysed functional states.
+
+![Functional-state marker-gene dot plot](figures/dot_plots/functional_states_marker_gene_dot_plot.png)
+
+### 4. Pre-treatment and post-treatment comparison
+
+The comparison of functional-state composition revealed differences between pre-treatment and post-treatment T-cell populations.
 
 | Functional state | Pre-treatment | Post-treatment |
 |---|---:|---:|
@@ -164,68 +155,108 @@ The distribution of functional states differed between the two treatment timepoi
 | Proliferation | 4.5% | 3.8% |
 | Progenitor Exhaustion | 2.2% | 1.5% |
 
-The analysis also showed a change in the relative representation of T-cell subsets:
+The observed distributions showed a higher proportion of Cytotoxicity-assigned cells and a lower proportion of Senescence-assigned cells in the post-treatment group.
 
-- **CD4+ T cells:** 17.5% before treatment to 26.7% after treatment.
-- **CD8+ T cells:** 82.5% before treatment to 73.3% after treatment.
+The CD4+ proportion increased from 17.5% before treatment to 26.7% after treatment, while the CD8+ proportion changed from 82.5% to 73.3%.
 
-### Clinical Response Group Analysis
+**Pre-treatment response-group composition**
 
-Functional-state distributions were further examined across CR, PR and PD groups.
+![Pre-treatment response-group composition](figures/bar_plots/pre_treatment_response_group_composition.png)
 
-| Functional state | CR (Pre → Post) | PR (Pre → Post) | PD (Pre → Post) |
-|---|---:|---:|---:|
-| Cytotoxicity | 54.8% → 29.2% | 46.9% → 39.4% | 46.5% → 64.6% |
-| Senescence | 21.0% → 19.5% | 33.7% → 36.0% | 20.0% → 20.3% |
-| Terminal Exhaustion | 3.2% → 27.4% | 5.8% → 4.9% | 15.3% → 4.4% |
-| Quiescence | 14.0% → 10.6% | 6.7% → 9.9% | 12.1% → 5.6% |
+**Post-treatment response-group composition**
 
-These comparisons highlight differences in T-cell functional-state composition across clinical response groups and treatment timepoints.
+![Post-treatment response-group composition](figures/bar_plots/post_treatment_response_group_composition.png)
 
-The findings represent descriptive comparisons and should not be interpreted as evidence of direct causal effects of treatment.
+**Pre-treatment versus post-treatment comparison**
 
-## Marker-Gene Analysis
+![Pre-post Ibrutinib comparison](figures/bar_plots/pre_post_ibrutinib_comparison.png)
 
-A curated panel of 21 literature-supported marker genes was examined to explore gene-expression patterns associated with T-cell functional states.
+### 5. Functional-state patterns across clinical response groups
 
-Examples include:
+The response-group analysis explored differences in functional-state composition across Complete Response (CR), Partial Response (PR), and Progressive Disease (PD).
 
-- **Cytotoxicity:** GZMB, GNLY, PRF1, NKG7, FGFBP2
-- **Quiescence:** FOXP1, KLF2
+Some notable descriptive patterns included:
 
-The expression patterns were visualised using a dot plot. Cytotoxicity-associated markers showed strong expression in cytotoxic T cells, while quiescence-associated markers were enriched in quiescent cells.
+- **CR:** Cytotoxicity decreased from 54.8% to 29.2%, while Terminal Exhaustion increased from 3.2% to 27.4%.
+- **PR:** Senescence increased from 33.7% to 36.0%, while Cytotoxicity decreased from 46.9% to 39.4%.
+- **PD:** Cytotoxicity increased from 46.5% to 64.6%, while Terminal Exhaustion decreased from 15.3% to 4.4%.
+
+These observations highlight differences in the distribution of inferred T-cell functional states across response groups. They should be interpreted as descriptive patterns rather than evidence of treatment causality or independent clinical predictive ability.
+
+### 6. Comparative functional-state analysis
+
+An alluvial plot was generated to visualise the correspondence between functional-state assignments from TCellSI, StarCAT, and ProjecTILs.
+
+This comparison provides a view of how different computational frameworks represent T-cell functional heterogeneity.
+
+![Comparative alluvial plot](figures/alluvial_plots/benchmarked_alluvial_plot.png)
+
+The visualisation represents a comparison of state assignments and should not be interpreted as a quantitative assessment of model accuracy or superiority.
+
+## Key Findings
+
+- Cytotoxicity was the predominant inferred functional state, accounting for 58.34% of the analysed T cells.
+- Senescence represented the second-largest functional-state population, accounting for 23.34%.
+- The overall T-cell population showed a higher proportion of CD8+ cells than CD4+ cells.
+- Pre-treatment and post-treatment comparisons revealed differences in the relative distribution of inferred functional states.
+- Clinical response groups exhibited distinct descriptive patterns in their functional-state compositions.
+- Marker-gene expression analysis provided an additional layer for examining the transcriptional characteristics of the inferred states.
+- Comparative visualisation highlighted differences in how computational frameworks represent T-cell functional states.
 
 ## Technologies and Tools
 
-| Technology | Application |
+| Tool / Framework | Application |
 |---|---|
-| R | Statistical computing and analysis |
-| Seurat | Single-cell RNA-seq processing and visualisation |
+| R | Data processing and computational analysis |
+| Seurat | Single-cell RNA-seq preprocessing, clustering, and dimensionality reduction |
 | TCellSI | T-cell functional-state scoring |
-| biomaRt | Gene annotation and gene-length retrieval |
-| ggplot2 | Data visualisation |
-| patchwork | Combining analytical plots |
-| NCBI GEO | Public transcriptomic dataset |
+| StarCAT | Comparative T-cell gene-expression programme framework |
+| ProjecTILs | Reference-atlas-based T-cell state annotation |
+| UMAP | Single-cell dimensionality reduction and visualisation |
+| Gene-expression analysis | Functional-state marker assessment |
+| Data visualisation | Distribution plots, dot plots, UMAPs, and alluvial plots |
 
 ## Research Significance
 
-This project demonstrates the application of single-cell transcriptomic analysis to an immuno-oncology research question.
+This project demonstrates an application of computational immunology and single-cell transcriptomic analysis to investigate T-cell functional heterogeneity in CLL.
 
-By combining T-cell functional-state scoring with treatment-wise and clinical-response comparisons, the work explores how computational approaches can provide a more detailed understanding of immune-cell heterogeneity in CLL.
+By integrating Seurat-based single-cell analysis with TCellSI functional-state scoring, the workflow provides a structured approach to examining T-cell populations across treatment conditions and clinical response groups.
 
-The findings also highlight the importance of examining functional programmes alongside conventional cell-type identities when studying the tumour immune microenvironment.
+The analysis also highlights the value of functional-state annotation as a complementary perspective to conventional cell-type identification, particularly when investigating treatment-associated changes in the immune microenvironment.
 
-## Limitations
+## Limitations and Future Scope
 
-- The analysis was conducted using a single publicly available CLL cohort.
-- Functional states represent computational predictions based on TCellSI scores.
-- Helper and Regulating states were represented by very few cells.
-- Treatment and clinical-response comparisons are descriptive and require validation in larger, independent cohorts.
+The findings should be interpreted within the scope of the available dataset and computational methodology.
 
-## Research Acknowledgement
+- The analysis is based on a single publicly available cohort.
+- Functional states are computationally inferred from gene-expression profiles rather than experimentally validated.
+- Assigning each cell to its highest-scoring state simplifies potentially overlapping functional programmes.
+- Helper and Regulating assignments were represented by very small cell populations in this dataset and require cautious interpretation.
+- The observed treatment-associated differences do not establish causality.
+- Larger independent cohorts and additional experimental validation would be valuable for assessing the reproducibility and biological significance of the observed patterns.
 
-This research work was conducted at **CSIR–Institute of Genomics and Integrative Biology (CSIR-IGIB), New Delhi**, under the guidance of **Dr. Sherry Bhalla**.
+Future work could incorporate additional CLL cohorts, broader marker panels, complementary functional-state frameworks, and validation using independent datasets.
 
-I am grateful for the opportunity, guidance and support received during this research work.
+## Acknowledgement
 
+This project was undertaken as part of a research internship at the **CSIR–Institute of Genomics and Integrative Biology (CSIR-IGIB), New Delhi**, under the guidance of **Dr. Sherry Bhalla**.
 
+The work provided an opportunity to explore computational immunology, single-cell transcriptomics, and functional-state analysis in the context of haematological malignancies.
+
+## References
+
+1. Yang, J.-M., Zhang, N., Luo, T., Yang, M., Shen, W.-K., Tan, Z.-L., Xia, Y., Zhang, L., Zhou, X., Lei, Q., & Guo, A.-Y. (2024). TCellSI: A novel method for T cell state assessment and its applications in immune environment prediction. *iMeta, 3*(5), e231. https://doi.org/10.1002/imt2.231
+
+2. Rendeiro, A. F., Krausgruber, T., Fortelny, N., et al. (2020). Chromatin mapping and single-cell immune profiling define the temporal dynamics of ibrutinib response in CLL. *Nature Communications, 11*, 577. https://doi.org/10.1038/s41467-019-14081-6
+
+3. Hao, Y., Hao, S., Andersen-Nissen, E., Mauck, W. M., III, Zheng, S., Butler, A., et al. (2021). Integrated analysis of multimodal single-cell data. *Cell, 184*(13), 3573–3587.e29. https://doi.org/10.1016/j.cell.2021.04.048
+
+4. Edgar, R., Domrachev, M., & Lash, A. E. (2002). Gene Expression Omnibus: NCBI gene expression and hybridization array data repository. *Nucleic Acids Research, 30*(1), 207–210. https://doi.org/10.1093/nar/30.1.207
+
+5. Kotliar, D., Curtis, M., Agnew, R., Weinand, K., Nathan, A., Baglaenko, Y., et al. (2025). Reproducible single-cell annotation of programs underlying T cell subsets, activation states and functions. *Nature Methods, 22*, 1964–1980. https://doi.org/10.1038/s41592-025-02793-1
+
+6. Andreatta, M., Corria-Osorio, J., Müller, S., Cubas, R., Coukos, G., & Carmona, S. J. (2021). Interpretation of T cell states from single-cell transcriptomics data using reference atlases. *Nature Communications, 12*, 2965. https://doi.org/10.1038/s41467-021-23324-4
+
+---
+
+*This repository documents the computational workflow, visualisations, and descriptive findings of the project. It is intended for research and educational purposes.*
