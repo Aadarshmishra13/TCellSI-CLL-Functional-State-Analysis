@@ -12,6 +12,12 @@ The workflow combines transcriptomic preprocessing, dimensionality reduction, fu
 
 The objective is to characterise T-cell functional heterogeneity and explore how the distribution of inferred functional states varies before and after Ibrutinib treatment.
 
+## Research Documentation
+
+The project is supported by a detailed internship report documenting the research background, objectives, dataset, computational methodology, analytical workflow, results, and interpretation.
+
+📄 **[View Internship Report (PDF)](reports/Internship%20Report.pdf)**
+
 ## Research Objectives
 
 - Characterise the functional heterogeneity of T cells in CLL using single-cell transcriptomic data.
